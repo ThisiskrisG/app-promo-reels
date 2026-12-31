@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zkris Reels</title>
+    <meta
+      name="description"
+      content="Promotion films for Zkris working apps, cut from variations of his photo."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;520;650&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #14110d;
+        --surface: #221e18;
+        --surface-2: #2c271f;
+        --fg: #f4efe6;
+        --muted: #b3a898;
+        --brass: #c9863a;
+        --line: #3c3429;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+      }
+      main { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+      .kicker { letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); font-size: 0.85rem; }
+      h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.9; margin: 0.4rem 0 0; }
+      .lede { color: var(--muted); max-width: 26rem; line-height: 1.5; }
+      .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: end; }
+      .shots { display: flex; gap: 0.75rem; overflow-x: auto; margin: 1.75rem 0; padding-bottom: 0.25rem; }
+      .shots figure { width: 7rem; margin: 0; flex: 0 0 auto; }
+      .shots img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 1.1rem; border: 1px solid var(--line); }
+      .shots figcaption { margin-top: 0.45rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+      .layout { display: grid; gap: 1.25rem; }
+      @media (min-width: 960px) { .layout { grid-template-columns: 1.35fr 0.75fr; align-items: start; } }
+      .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; }
+      video { width: 100%; aspect-ratio: 16/9; background: #000; display: block; }
+      .copy { padding: 1.25rem 1.35rem 1.5rem; }
+      .meta { color: var(--brass); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      h2 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 2rem; margin: 0.4rem 0; }
+      p { color: var(--muted); line-height: 1.5; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      a.btn, button.chip, button.row {
+        font: inherit; text-decoration: none; border: 0; cursor: pointer;
+      }
+      a.btn {
+        min-height: 2.75rem; display: inline-flex; align-items: center;
+        border-radius: 999px; padding: 0 1rem; font-size: 0.92rem;
+      }
+      a.primary { background: var(--brass); color: var(--bg); }
+      a.ghost { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); }
+      .chips { display: flex; gap: 0.45rem; margin-bottom: 0.6rem; }
+      button.chip { min-height: 2.75rem; border-radius: 999px; padding: 0 1rem; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+      button.chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+      ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+      button.row {
+        width: 100%; display: flex; gap: 0.7rem; align-items: center; text-align: left;
+        background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 1.1rem; padding: 0.45rem;
+      }
+      button.row.on { background: var(--surface-2); border-color: var(--brass); }
+      button.row img { width: 6rem; height: 4rem; object-fit: cover; border-radius: 0.6rem; }
+      button.row small { display: block; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">ThisiskrisG</p>
+      <div class="head">
+        <h1>Zkris Reels</h1>
+        <p class="lede">Promotion films for the working apps, cut from your GitHub photo and four variations of it.</p>
+      </div>
+      <div class="shots" id="shots"></div>
+      <div class="layout">
+        <section class="stage">
+          <video id="player" controls playsinline></video>
+          <div class="copy">
+            <div class="meta" id="meta"></div>
+            <h2 id="title"></h2>
+            <p id="line"></p>
+            <div class="actions" id="actions"></div>
+          </div>
+        </section>
+        <section>
+          <div class="chips" id="chips"></div>
+          <ul id="list"></ul>
+        </section>
+      </div>
+    </main>
+    <script>
+      const portraits = [
+        ["GitHub photo", "portraits/original.jpg"],
+        ["Studio", "portraits/studio.jpg"],
+        ["Night desk", "portraits/night.jpg"],
+        ["Daylight", "portraits/daylight.jpg"],
+        ["Workshop", "portraits/workshop.jpg"],
+      ];
+      const reels = [
+        ["storyboard","Storyboard Creator Suite","The hub for prototypes, beats, and the room around them.","Suite","Scene film","Studio","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/"],
+        ["camera-rift","Camera Rift Engine","A lens opens. The shot walks through it.","Suite","Scene film","Night desk","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/camera-rift-engine/src/"],
+        ["cartoon","Cartoon Game","A bright stage with a wave and a smile.","Suite","Scene film","Daylight","https://github.com/ThisiskrisG/psud_grounded_physics_fixed/tree/main/cartoon-game",""],
+        ["lumina","Long Island Lumina","Harbor light, a boardwalk, and a sandbox you can ship.","Suite","Scene film","Daylight","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/long-island-lumina-sandbox/dist/"],
+        ["naval","Naval Base Planner","A quiet tabletop for docks, yards, and the build order.","Suite","Scene film","Workshop","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/naval-base-construction-planner/src/"],
+        ["psud-language","PSUD Language Toolkit","Wording tools for storyboards and the documents around them.","Suite","Portrait cut","Night desk","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/psud-language-toolkit/src/"],
+        ["wobble","Wobble House Rally","A rocking house, controller in hand, stages waiting.","Suite","Portrait cut","Workshop","https://github.com/ThisiskrisG/psud_grounded_physics_fixed","https://thisiskrisg.github.io/psud_grounded_physics_fixed/wobble-house-rally-ai-collider/src/"],
+        ["forgex","ForgeX","KristonIde — a light web IDE you can install.","Studios","Portrait cut","Night desk","https://github.com/ThisiskrisG/ForgeX","https://thisiskrisg.github.io/ForgeX/"],
+        ["scrollx","ScrollX","Code together. A live-collaboration IDE.","Studios","Portrait cut","Studio","https://github.com/ThisiskrisG/Scrollx","https://thisiskrisg.github.io/Scrollx/"],
+        ["scrollforge","Scrollforge","Desktop IDE with real Python, plus the desktopX build.","Studios","Portrait cut","Workshop","https://github.com/ThisiskrisG/scrollforge-desktop","https://thisiskrisg.github.io/scrollforge-desktopX/"],
+        ["respiratory","My Respiratory Company","The promo site: breath, sponsors, and a live stream.","Studios","Portrait cut","Daylight","https://github.com/ThisiskrisG/my-respiratory-promo",""],
+        ["racer","Racer","The private racer. Built to move.","Studios","Portrait cut","Workshop","https://github.com/ThisiskrisG/racer",""],
+      ];
+      const shots = document.getElementById("shots");
+      portraits.forEach(([label, src]) => {
+        const fig = document.createElement("figure");
+        fig.innerHTML = `<img alt="${label}" src="${src}"><figcaption>${label}</figcaption>`;
+        shots.appendChild(fig);
+      });
+      let filter = "All";
+      let active = reels[0][0];
+      const player = document.getElementById("player");
+      function show(id) {
+        active = id;
+        const r = reels.find((x) => x[0] === id);
+        player.poster = `promos/${r[0]}.jpg`;
+        player.src = `promos/${r[0]}.mp4`;
+        document.getElementById("meta").textContent = `${r[3]}  /  ${r[4]}  /  ${r[5]}`;
+        document.getElementById("title").textContent = r[1];
+        document.getElementById("line").textContent = r[2];
+        const actions = document.getElementById("actions");
+        actions.innerHTML = "";
+        const repo = document.createElement("a");
+        repo.className = "btn primary";
+        repo.href = r[6];
+        repo.target = "_blank";
+        repo.rel = "noreferrer";
+        repo.textContent = "Open on GitHub";
+        actions.appendChild(repo);
+        if (r[7]) {
+          const live = document.createElement("a");
+          live.className = "btn ghost";
+          live.href = r[7];
+          live.target = "_blank";
+          live.rel = "noreferrer";
+          live.textContent = "Live app";
+          actions.appendChild(live);
+        }
+        renderList();
+      }
+      function renderChips() {
+        const box = document.getElementById("chips");
+        box.innerHTML = "";
+        ["All", "Suite", "Studios"].forEach((name) => {
+          const b = document.createElement("button");
+          b.className = "chip" + (filter === name ? " on" : "");
+          b.textContent = name;
+          b.onclick = () => {
+            filter = name;
+            const visible = reels.filter((r) => filter === "All" || r[3] === filter);
+            if (!visible.some((r) => r[0] === active)) active = visible[0][0];
+            renderChips();
+            show(active);
+          };
+          box.appendChild(b);
+        });
+      }
+      function renderList() {
+        const ul = document.getElementById("list");
+        ul.innerHTML = "";
+        reels.filter((r) => filter === "All" || r[3] === filter).forEach((r) => {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.className = "row" + (r[0] === active ? " on" : "");
+          b.innerHTML = `<img alt="" src="promos/${r[0]}.jpg"><span><strong>${r[1]}</strong><small>${r[4]} · ${r[5]}</small></span>`;
+          b.onclick = () => show(r[0]);
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+      }
+      renderChips();
+      show(active);
+    </script>
+  </body>
+</html>
